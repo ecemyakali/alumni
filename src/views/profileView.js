@@ -27,6 +27,8 @@ const profileView = {
     const user = options.currentUser || {};
     const successMessage = options.successMessage || '';
     const errorMessage = options.errorMessage || '';
+    const aiGeneratedBio = options.aiGeneratedBio || '';
+    const aiStatus = options.aiStatus || { provider: 'gemini', model: 'gemini-2.0-flash', mode: 'sandbox-fallback' };
 
     const roleClass = user.role === 'admin'
       ? 'badge-role-admin'
@@ -478,6 +480,57 @@ const profileView = {
         <div style="display: flex; justify-content: flex-end;">
           <button type="submit" class="btn-primary" style="padding: 10px 24px; font-size: 14px;">
             🤝 Save Networking Preferences
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Section 2.5: AI Bio Assistant (Controller -> AiService -> AiProvider) -->
+    <section class="content-card" id="ai-bio-assistant">
+      <div class="card-header-bar">
+        <div>
+          <h2 class="card-heading">✨ AI Bio Assistant (${escapeHtml(aiStatus.provider)})</h2>
+          <p style="font-size: 13px; color: var(--ink-muted); margin-top: 4px;">
+            Generate a polished alumni biography from your profile details using our external AI service (<span class="font-mono">${escapeHtml(aiStatus.model)}</span>).
+          </p>
+        </div>
+        <span class="badge-pill" style="background:#eff6ff; color:#1d4ed8; border:1px solid #dbeafe;">
+          ${aiStatus.mode === 'live-api' ? '● Gemini Live API' : '● Sandbox Fallback'}
+        </span>
+      </div>
+
+      ${aiGeneratedBio ? `
+        <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:12px; padding:1rem 1.25rem; margin-bottom:1.25rem;">
+          <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; color:#065f46; margin-bottom:6px;">
+            Generated Alumni Biography
+          </div>
+          <p style="font-size:14px; color:#111827; line-height:1.6; margin:0;">${escapeHtml(aiGeneratedBio)}</p>
+        </div>
+      ` : ''}
+
+      <form method="POST" action="/profile/ai/bio">
+        <div class="form-grid-2col" style="margin-bottom: 1.25rem;">
+          <div class="form-group">
+            <label class="form-label" for="ai-tone">Writing Tone</label>
+            <select id="ai-tone" name="tone" class="form-select">
+              <option value="professional">Professional (Balanced &amp; Clear)</option>
+              <option value="executive">Executive (Leadership &amp; Impact)</option>
+              <option value="mentorship">Mentorship-Focused (Approachable &amp; Community-Driven)</option>
+            </select>
+          </div>
+          <div class="form-group" style="justify-content: flex-end;">
+            <label class="toggle-row" for="applyToBio" style="margin-bottom: 0; padding: 9px 12px;">
+              <input type="checkbox" id="applyToBio" name="applyToBio" value="true" checked />
+              <div class="toggle-row-content">
+                <span class="toggle-row-title" style="font-size: 13px;">Automatically save to my Bio</span>
+              </div>
+            </label>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end;">
+          <button type="submit" class="btn-pill-primary" style="padding: 9px 20px; font-size: 13.5px;">
+            <span>✨</span>
+            <span>Generate Alumni Bio</span>
           </button>
         </div>
       </form>

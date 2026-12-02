@@ -1,3 +1,5 @@
+require('dotenv').config({ quiet: true });
+
 const app = require('./src/app');
 const userModel = require('./src/models/userModel');
 const announcementModel = require('./src/models/announcementModel');

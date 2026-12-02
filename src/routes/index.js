@@ -28,6 +28,7 @@ const authRoutes = require('./authRoutes');
 const apiAuthRoutes = require('./apiAuthRoutes');
 const adminRoutes = require('./adminRoutes');
 const profileRoutes = require('./profileRoutes');
+const aiRoutes = require('./aiRoutes');
 
 // Mount modular sub-routers
 router.use('/', whiteboardRoutes);
@@ -36,6 +37,7 @@ router.use('/', authRoutes);                   // /register, /login -> AuthContr
 router.use('/', apiAuthRoutes);                // /api/auth/* -> ApiAuthController
 router.use('/', adminRoutes);                  // /admin, /api/users/:id/role -> AdminController
 router.use('/', profileRoutes);                // /profile, /dashboard, /api/profile -> ProfileController
+router.use('/', aiRoutes);                     // /profile/ai/bio, /admin/ai/*, /api/ai/* -> AiController
 router.use('/', userRoutes);                // .../users -> UserController
 router.use('/', apiUserRoutes);             // .../api/users -> ApiUserController
 router.use('/', announcementRoutes);        // .../announcements -> AnnouncementController

@@ -19,6 +19,7 @@ A modern, scalable, and secure **Alumni Tracking & Networking System** designed 
 * 📖 **[API Documentation (Swagger UI)](#-api-documentation-swagger-ui)**
 * 🛣️ **[API Endpoints Summary](#️-api-endpoints-summary)**
 * 🔐 **[Authentication & Authorization Architecture](#-authentication--authorization-architecture)**
+* 🔌 **[Project Layers (`Controller -> Service -> Provider`) & Out Services](#-project-layers-controller---service---provider--out-services)**
 * 🏗️ **[Architecture: Model-View-Controller (MVC) Pattern](#-architecture-model-view-controller-mvc-pattern)**
 * 🧪 **[Testing & Automated Verification](#-testing-strategy)**
 
@@ -402,6 +403,80 @@ npm test
 ```
 
 ---
+
+## 🔌 Project Layers (`Controller -> Service -> Provider`) & Out Services
+
+In addition to the core MVC layers for local database CRUD, all **external (outbound) service integrations** strictly follow the decoupled **`Controller -> Service -> Provider`** layered architecture. This ensures HTTP controllers never talk directly to third-party SDKs/APIs, business templates and domain rules live in Services, and vendor-specific transport logic is isolated inside swappable Providers.
+
+```mermaid
+flowchart LR
+    Client["Browser UI / REST Client"] --> Route["Express Route + RBAC Middleware"]
+    Route --> Controller["Controller Layer\n(adminController, authController, aiController)"]
+    Controller --> Service["Service Layer\n(mailService, aiService)"]
+    Service --> Provider["Provider Layer\n(mailtrapProvider, aiProvider)"]
+    Provider --> Mailtrap["External: Mailtrap SMTP\n(mailtrap.io)"]
+    Provider --> Gemini["External: Google Gemini API\n(generativelanguage.googleapis.com)"]
+```
+
+### 1. Architectural Layer Responsibilities
+
+| Layer | Directory | Responsibility | Concrete Modules |
+| :--- | :--- | :--- | :--- |
+| **Routes & Middlewares** | `src/routes/`, `src/middlewares/` | HTTP routing, session hydration (`attachUser`), authentication (`requireAuth`), and role enforcement (`requireAdmin`). | `authRoutes.js`, `adminRoutes.js`, `aiRoutes.js`, `apiAuthRoutes.js` |
+| **Controller Layer** | `src/controllers/` | Parses HTTP request params/bodies, validates inputs, invokes Service methods, and returns HTML views, redirects, or JSON responses. | `authController.js`, `apiAuthController.js`, `adminController.js`, `aiController.js` |
+| **Service Layer** | `src/services/` | Encapsulates business logic, domain-specific templates/prompts, validation, audit logging, and coordinates calls to Providers. | `mailService.js`, `aiService.js` |
+| **Provider Layer** | `src/providers/` | Encapsulates low-level third-party SDK/HTTP/SMTP transport configuration from `.env`, connection verification, and graceful sandbox fallbacks. | `mailtrapProvider.js`, `aiProvider.js` |
+| **Models & Views** | `src/models/`, `src/views/` | Data persistence (PostgreSQL + in-memory fallback) and Mintlify Aurora SSR HTML views. | `userModel.js`, `adminView.js`, `authView.js`, `profileView.js` |
+
+---
+
+### 2. Out Service #1 — Mailing / Mailtrap (`mailtrap.io`)
+
+Outgoing transactional and diagnostic emails are delivered through **Mailtrap** via Nodemailer SMTP:
+
+* **Flow:** `AuthController` / `AdminController` → `src/services/mailService.js` → `src/providers/mailtrapProvider.js` → `sandbox.smtp.mailtrap.io:2525`
+* **Automatic Auth Email Triggers:**
+  1. **User Registration (`POST /register`, `POST /api/auth/register`):** Automatically creates a single-use verification token (`src/utils/tokenManager.js`) and dispatches a branded **Welcome & Verification Email** with a direct `/verify-email?token=...` link.
+  2. **Password Reset (`POST /forgot-password`, `POST /api/auth/forgot-password`):** Generates a 30-minute expiring **6-digit reset code** and **direct `/reset-password?token=...` link**, dispatching a branded security email. Users complete the reset at `POST /reset-password` or `POST /api/auth/reset-password`.
+* **Admin Panel Mail Test Feature:**
+  * Available inside `/admin` under **✉️ Mailtrap Integration & Mail Test**.
+  * Admins can send custom diagnostic emails (`POST /admin/mail/test` or `POST /api/admin/mail/test`) and inspect live SMTP status and recent delivery logs (`GET /api/admin/mail/status`).
+* **Environment Variables (`.env`):**
+  ```env
+  MAIL_PROVIDER=mailtrap
+  MAILTRAP_HOST=sandbox.smtp.mailtrap.io
+  MAILTRAP_PORT=2525
+  MAILTRAP_USER=your_mailtrap_username
+  MAILTRAP_PASS=your_mailtrap_password
+  MAIL_FROM_NAME="Alumni Tracking System"
+  MAIL_FROM_EMAIL=no-reply@alumni-tracking.edu
+  APP_URL=http://localhost:5000
+  ```
+
+---
+
+### 3. Out Service #2 — AI Career & Content Assistant (Google Gemini API)
+
+The platform integrates **Google Gemini** via its REST API (`generateContent`) for intelligent alumni biography crafting, career coaching, and institutional announcement drafting:
+
+* **Flow:** `AiController` (`src/controllers/aiController.js`) → `AiService` (`src/services/aiService.js`) → `AiProvider` (`src/providers/aiProvider.js`) → Google Gemini API
+* **Working UI Triggers & Endpoints:**
+  * **Profile Dashboard (`/profile` → `POST /profile/ai/bio`):** Authenticated alumni choose a writing tone (`Professional`, `Executive`, or `Mentorship-Focused`) and click **✨ Generate Alumni Bio** to generate and optionally auto-save a polished biography.
+  * **Admin Panel (`/admin` → `POST /admin/ai/announcement-draft`):** Administrators enter a topic and target audience to generate ready-to-publish institutional announcement drafts.
+  * **REST API Endpoints:**
+    * `POST /api/ai/bio` (`requireAuth`) — Generates a tailored alumni bio as JSON.
+    * `POST /api/ai/career-advice` (`requireAuth`) — Generates 3 actionable career recommendations based on `targetGoal`.
+    * `GET /api/ai/status` (`requireAdmin`) — Returns AI provider configuration mode (`live-api` vs `sandbox-fallback`) and recent usage logs.
+* **Environment Variables (`.env`):**
+  ```env
+  AI_PROVIDER=gemini
+  GEMINI_API_KEY=your_gemini_api_key
+  GEMINI_MODEL=gemini-2.0-flash
+  GEMINI_API_URL=https://generativelanguage.googleapis.com/v1beta/models
+  ```
+
+> [!TIP]
+> **Graceful Sandbox Fallback:** Both `MailtrapProvider` and `AiProvider` automatically detect when API/SMTP credentials are omitted (or when `NODE_ENV=test`) and operate in a deterministic sandbox fallback mode—keeping local development and automated CI tests 100% reliable with zero external network flakiness.
 
 ---
 

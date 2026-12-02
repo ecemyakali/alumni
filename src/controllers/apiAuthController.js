@@ -12,13 +12,15 @@
 const userModel = require('../models/userModel');
 const authUtils = require('../utils/authUtils');
 const sessionManager = require('../utils/sessionManager');
+const tokenManager = require('../utils/tokenManager');
+const mailService = require('../services/mailService');
 
 const apiAuthController = {
   /**
    * POST /api/auth/register
-   * Registers a new user account via JSON API
+   * Registers a new user account via JSON API and triggers welcome/verification email
    */
-  register(req, res) {
+  async register(req, res) {
     const rawData = req.body || {};
 
     const formData = {
@@ -71,11 +73,22 @@ const apiAuthController = {
       passwordHash
     });
 
+    // 6. Trigger automatic welcome & verification email via MailService -> MailtrapProvider
+    let emailSent = false;
+    try {
+      const verificationData = tokenManager.createVerificationToken(newUser);
+      await mailService.sendWelcomeEmail(newUser, verificationData);
+      emailSent = true;
+    } catch {
+      emailSent = false;
+    }
+
     const safeUser = userModel.sanitize(newUser);
 
     return res.status(201).json({
       success: true,
       message: 'Account registered successfully',
+      emailSent,
       data: safeUser
     });
   },
@@ -159,6 +172,91 @@ const apiAuthController = {
       success: true,
       data: safeUser,
       session: req.session
+    });
+  },
+
+  /**
+   * POST /api/auth/forgot-password
+   * Generates password reset token & 6-digit code and dispatches email via MailService
+   */
+  async forgotPassword(req, res) {
+    const email = req.body && typeof req.body.email === 'string' ? req.body.email.trim() : '';
+
+    if (!email || !authUtils.validateEmail(email)) {
+      return res.status(400).json({
+        success: false,
+        error: 'A valid email address is required.'
+      });
+    }
+
+    const user = userModel.findByEmail(email);
+    if (user) {
+      try {
+        const resetData = tokenManager.createPasswordResetToken(user);
+        await mailService.sendPasswordResetEmail(user, resetData);
+      } catch (err) {
+        return res.status(502).json({
+          success: false,
+          error: `Failed to dispatch password reset email: ${err.message}`
+        });
+      }
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: 'If an account exists for this email address, a password reset code and link have been sent.'
+    });
+  },
+
+  /**
+   * POST /api/auth/reset-password
+   * Validates reset token or (email + 6-digit code), enforces password complexity, and updates password
+   */
+  resetPassword(req, res) {
+    const raw = req.body || {};
+    const email = typeof raw.email === 'string' ? raw.email.trim() : '';
+    const token = typeof raw.token === 'string' ? raw.token.trim() : '';
+    const code = typeof raw.code === 'string' ? raw.code.trim() : '';
+    const newPassword = typeof raw.newPassword === 'string' ? raw.newPassword : '';
+
+    if (!token && (!email || !code)) {
+      return res.status(400).json({
+        success: false,
+        error: 'Either a reset token or both email and 6-digit reset code are required.'
+      });
+    }
+
+    const passwordCheck = authUtils.validatePasswordComplexity(newPassword);
+    if (!passwordCheck.isValid) {
+      return res.status(400).json({
+        success: false,
+        error: passwordCheck.message
+      });
+    }
+
+    const record = tokenManager.findValidResetToken({ token, email, code });
+    if (!record) {
+      return res.status(400).json({
+        success: false,
+        error: 'Invalid or expired password reset token/code.'
+      });
+    }
+
+    const user = userModel.findByEmail(record.email) || userModel.findById(record.userId);
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        error: 'User account not found.'
+      });
+    }
+
+    const passwordHash = authUtils.hashPassword(newPassword);
+    userModel.update(user.id, { passwordHash });
+    tokenManager.consumeResetToken(record.token);
+
+    return res.status(200).json({
+      success: true,
+      message: 'Password has been reset successfully.'
     });
   }
 };

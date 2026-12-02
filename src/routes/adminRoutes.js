@@ -28,8 +28,13 @@ router.post('/admin/users/:id/role', requireAdmin, (req, res) => adminController
 router.post('/admin/users/:id/status', requireAdmin, (req, res) => adminController.handleAssignStatus(req, res));
 router.post('/admin/users/:id/delete', requireAdmin, (req, res) => adminController.handleDeleteUser(req, res));
 
+// Mailtrap Integration & Admin Mail Test
+router.post('/admin/mail/test', requireAdmin, (req, res) => adminController.handleSendTestEmail(req, res));
+
 // RESTful API Admin Endpoints
 router.patch('/api/users/:id/role', requireAdmin, (req, res) => adminController.apiAssignRole(req, res));
 router.patch('/api/users/:id/status', requireAdmin, (req, res) => adminController.apiAssignStatus(req, res));
+router.post('/api/admin/mail/test', requireAdmin, (req, res) => adminController.apiSendTestEmail(req, res));
+router.get('/api/admin/mail/status', requireAdmin, (req, res) => adminController.apiGetMailStatus(req, res));
 
 module.exports = router;

@@ -22,4 +22,12 @@ router.post('/login', (req, res) => authController.handleLogin(req, res));
 router.get('/logout', (req, res) => authController.handleLogout(req, res));
 router.post('/logout', (req, res) => authController.handleLogout(req, res));
 
+router.get('/verify-email', (req, res) => authController.handleVerifyEmail(req, res));
+
+router.get('/forgot-password', (req, res) => authController.renderForgotPasswordPage(req, res));
+router.post('/forgot-password', (req, res) => authController.handleForgotPassword(req, res));
+
+router.get('/reset-password', (req, res) => authController.renderResetPasswordPage(req, res));
+router.post('/reset-password', (req, res) => authController.handleResetPassword(req, res));
+
 module.exports = router;

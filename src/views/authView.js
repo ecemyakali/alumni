@@ -598,6 +598,7 @@ const authView = {
       <h1 class="success-title">Welcome, ${escapeHtml(user.name || 'Alumnus')}!</h1>
       <p class="success-desc">
         Your registration is complete. Your account has been initialized with the <strong>${roleLabel}</strong> role.
+        A welcome and verification email has been sent to <strong>${escapeHtml(user.email)}</strong>.
       </p>
 
       <div class="account-summary">
@@ -846,6 +847,9 @@ const authView = {
             <input type="checkbox" name="rememberMe" value="true" checked />
             <span>Stay signed in for 24 hours</span>
           </label>
+          <a href="/forgot-password" style="font-size: 13px; color: var(--brand-mint); font-weight: 600; text-decoration: none;">
+            Forgot password?
+          </a>
         </div>
 
         <button type="submit" class="btn-pill-primary" style="width: 100%; justify-content: center; padding: 12px 20px; font-size: 15px;">
@@ -879,6 +883,324 @@ const authView = {
       }
     })();
   </script>
+</body>
+</html>`;
+  },
+
+  /**
+   * Renders the Forgot Password page (GET /forgot-password)
+   */
+  renderForgotPassword(options = {}) {
+    const errorAlertHtml = options.error
+      ? `
+        <div class="alert-banner alert-danger" role="alert" style="margin-bottom: 1.5rem; text-align: left;">
+          <span style="font-size: 1.25rem; flex-shrink: 0;">⚠️</span>
+          <div style="font-size: 13.5px; flex: 1;">${escapeHtml(options.error)}</div>
+        </div>`
+      : '';
+
+    const messageAlertHtml = options.message
+      ? `
+        <div class="alert-banner alert-success" role="status" style="margin-bottom: 1.5rem; text-align: left;">
+          <span style="font-size: 1.25rem; flex-shrink: 0;">✉️</span>
+          <div style="font-size: 13.5px; flex: 1;">${escapeHtml(options.message)}</div>
+        </div>`
+      : '';
+
+    const proceedLinkHtml = options.sent
+      ? `
+        <div style="margin-top: 1.25rem; text-align: center;">
+          <a href="/reset-password?email=${encodeURIComponent(options.email || '')}" class="btn-pill-secondary" style="width: 100%; justify-content: center;">
+            <span>🔑 Enter 6-Digit Reset Code &rarr;</span>
+          </a>
+        </div>`
+      : '';
+
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forgot Password | Alumni Tracking System</title>
+  <style>
+    ${sharedLayout.getCommonStyles()}
+
+    .auth-card-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.5rem;
+    }
+    .auth-card-box {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border: 1px solid var(--hairline);
+      border-radius: var(--rounded-xl);
+      padding: 2.5rem;
+      box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+    .auth-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      background: var(--brand-mint-subtle);
+      color: var(--brand-mint);
+      border: 1px solid var(--brand-mint-border);
+      border-radius: var(--rounded-pill);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+    }
+    .auth-heading {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.7px;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+    .auth-subtext {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-bottom: 1.75rem;
+    }
+    .auth-links {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--surface-subtle);
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .auth-links a {
+      color: var(--brand-mint);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .auth-links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  ${sharedLayout.renderNavbar('login', options.currentUser)}
+
+  <main class="auth-card-wrapper">
+    <div class="auth-card-box">
+      <div style="text-align: center;">
+        <div class="auth-eyebrow">🔑 Account Recovery</div>
+        <h1 class="auth-heading">Forgot Your Password?</h1>
+        <p class="auth-subtext">
+          Enter your registered email address and we'll send you a 6-digit verification code and direct password reset link.
+        </p>
+      </div>
+
+      ${errorAlertHtml}
+      ${messageAlertHtml}
+
+      <form method="POST" action="/forgot-password">
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <label for="forgot-email" class="form-label">Email Address</label>
+          <input
+            type="email"
+            id="forgot-email"
+            name="email"
+            class="form-input"
+            placeholder="e.g. jane.doe@alumni.university.edu"
+            value="${escapeHtml(options.email || '')}"
+            required
+            autocomplete="email"
+            autofocus
+          />
+        </div>
+
+        <button type="submit" class="btn-pill-primary" style="width: 100%; justify-content: center; padding: 12px 20px; font-size: 14.5px;">
+          <span>📨 Send Reset Code &amp; Link</span>
+        </button>
+      </form>
+
+      ${proceedLinkHtml}
+
+      <div class="auth-links">
+        Remembered your password? <a href="/login">Back to Sign In</a>
+      </div>
+    </div>
+  </main>
+
+  ${sharedLayout.renderFooter()}
+</body>
+</html>`;
+  },
+
+  /**
+   * Renders the Reset Password page (GET /reset-password)
+   */
+  renderResetPassword(options = {}) {
+    const errorAlertHtml = options.error
+      ? `
+        <div class="alert-banner alert-danger" role="alert" style="margin-bottom: 1.5rem; text-align: left;">
+          <span style="font-size: 1.25rem; flex-shrink: 0;">⚠️</span>
+          <div style="font-size: 13.5px; flex: 1;">${escapeHtml(options.error)}</div>
+        </div>`
+      : '';
+
+    const hasToken = Boolean(options.token);
+
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reset Password | Alumni Tracking System</title>
+  <style>
+    ${sharedLayout.getCommonStyles()}
+
+    .auth-card-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.5rem;
+    }
+    .auth-card-box {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border: 1px solid var(--hairline);
+      border-radius: var(--rounded-xl);
+      padding: 2.5rem;
+      box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+    .auth-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      background: var(--brand-mint-subtle);
+      color: var(--brand-mint);
+      border: 1px solid var(--brand-mint-border);
+      border-radius: var(--rounded-pill);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+    }
+    .auth-heading {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.7px;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+    .auth-subtext {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-bottom: 1.75rem;
+    }
+    .auth-links {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--surface-subtle);
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .auth-links a {
+      color: var(--brand-mint);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .auth-links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  ${sharedLayout.renderNavbar('login', options.currentUser)}
+
+  <main class="auth-card-wrapper">
+    <div class="auth-card-box">
+      <div style="text-align: center;">
+        <div class="auth-eyebrow">🔒 Set New Password</div>
+        <h1 class="auth-heading">Reset Your Password</h1>
+        <p class="auth-subtext">
+          ${hasToken
+            ? 'Your reset link has been detected. Choose a strong new password for your account.'
+            : 'Enter your email address, the 6-digit code sent to your inbox, and your new password.'}
+        </p>
+      </div>
+
+      ${errorAlertHtml}
+
+      <form method="POST" action="/reset-password">
+        ${hasToken ? `<input type="hidden" name="token" value="${escapeHtml(options.token)}" />` : ''}
+
+        <div class="form-group" style="margin-bottom: 1.15rem;">
+          <label for="reset-email" class="form-label">Email Address</label>
+          <input
+            type="email"
+            id="reset-email"
+            name="email"
+            class="form-input"
+            placeholder="e.g. jane.doe@alumni.university.edu"
+            value="${escapeHtml(options.email || '')}"
+            ${hasToken ? '' : 'required'}
+            autocomplete="email"
+          />
+        </div>
+
+        ${hasToken ? '' : `
+        <div class="form-group" style="margin-bottom: 1.15rem;">
+          <label for="reset-code" class="form-label">6-Digit Reset Code</label>
+          <input
+            type="text"
+            id="reset-code"
+            name="code"
+            class="form-input font-mono"
+            placeholder="e.g. 482910"
+            value="${escapeHtml(options.code || '')}"
+            maxlength="6"
+            required
+          />
+        </div>`}
+
+        <div class="form-group" style="margin-bottom: 1.15rem;">
+          <label for="reset-new-password" class="form-label">New Password</label>
+          <input
+            type="password"
+            id="reset-new-password"
+            name="newPassword"
+            class="form-input"
+            placeholder="Min 8 chars, upper, lower, digit, symbol"
+            required
+            autocomplete="new-password"
+          />
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+          <label for="reset-confirm-password" class="form-label">Confirm New Password</label>
+          <input
+            type="password"
+            id="reset-confirm-password"
+            name="confirmPassword"
+            class="form-input"
+            placeholder="Re-enter your new password"
+            required
+            autocomplete="new-password"
+          />
+        </div>
+
+        <button type="submit" class="btn-pill-primary" style="width: 100%; justify-content: center; padding: 12px 20px; font-size: 14.5px;">
+          <span>✅ Update Password</span>
+        </button>
+      </form>
+
+      <div class="auth-links">
+        Need a new code? <a href="/forgot-password">Request another reset email</a>
+      </div>
+    </div>
+  </main>
+
+  ${sharedLayout.renderFooter()}
 </body>
 </html>`;
   }

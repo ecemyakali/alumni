@@ -39,6 +39,47 @@ const adminView = {
     const selectedStatus = options.status || '';
     const successMessage = options.successMessage || '';
     const errorMessage = options.errorMessage || '';
+    const mailStatus = options.mailStatus || {
+      provider: 'mailtrap',
+      host: 'sandbox.smtp.mailtrap.io',
+      port: 2525,
+      from: '"Alumni Tracking System" <no-reply@alumni-tracking.edu>',
+      isConfigured: false,
+      mode: 'sandbox-simulated'
+    };
+    const mailLogs = Array.isArray(options.mailLogs) ? options.mailLogs : [];
+    const aiStatus = options.aiStatus || {
+      provider: 'gemini',
+      model: 'gemini-2.0-flash',
+      isConfigured: false,
+      mode: 'sandbox-fallback'
+    };
+    const aiDraft = options.aiDraft || '';
+
+    const mailModeBadge = mailStatus.mode === 'smtp'
+      ? '<span class="badge-pill" style="background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0;">● Mailtrap SMTP Connected</span>'
+      : '<span class="badge-pill" style="background:#fef3c7; color:#92400e; border:1px solid #fde68a;">● Sandbox Simulation (Configure .env)</span>';
+
+    const mailLogsRowsHtml = mailLogs.length === 0
+      ? `
+        <tr>
+          <td colspan="5" style="text-align: center; padding: 1.5rem; color: var(--ink-subtle); font-size: 13px;">
+            No emails dispatched yet in this session. Send a test email above to verify delivery.
+          </td>
+        </tr>`
+      : mailLogs.map(log => `
+        <tr>
+          <td class="font-mono" style="font-size: 11.5px; color: var(--ink-subtle);">${escapeHtml(log.timestamp ? new Date(log.timestamp).toLocaleTimeString() : '—')}</td>
+          <td><span class="badge-pill badge-id">${escapeHtml(log.category || 'general')}</span></td>
+          <td style="font-size: 13px; color: var(--ink);">${escapeHtml(log.to)}</td>
+          <td style="font-size: 13px; color: var(--ink-muted);">${escapeHtml(log.subject)}</td>
+          <td>
+            ${log.success
+              ? `<span class="badge-pill" style="background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0;">Delivered (${escapeHtml(log.mode || 'smtp')})</span>`
+              : `<span class="badge-pill" style="background:#fee2e2; color:#991b1b; border:1px solid #fecaca;">Failed</span>`
+            }
+          </td>
+        </tr>`).join('');
 
     const isFiltered = Boolean(q || selectedRole || selectedStatus);
 
@@ -337,6 +378,145 @@ const adminView = {
           </tbody>
         </table>
       </div>
+    </section>
+
+    <!-- Mailtrap Integration & Mail Test Section -->
+    <section class="content-card" id="mail-test">
+      <div class="card-header-bar">
+        <div>
+          <h2 class="card-heading">✉️ Mailtrap Integration &amp; Mail Test</h2>
+          <p style="font-size: 13px; color: var(--ink-muted); margin-top: 4px;">
+            Verify outgoing email delivery via <span class="font-mono">Controller → MailService → MailtrapProvider</span> (<span class="font-mono">${escapeHtml(mailStatus.host)}:${escapeHtml(mailStatus.port)}</span>).
+          </p>
+        </div>
+        <div>
+          ${mailModeBadge}
+        </div>
+      </div>
+
+      <form method="POST" action="/admin/mail/test" style="margin-bottom: 1.75rem;">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="mail-test-to" class="form-label">Recipient Email *</label>
+            <input
+              type="email"
+              id="mail-test-to"
+              name="to"
+              class="form-input"
+              placeholder="recipient@example.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="mail-test-subject" class="form-label">Subject</label>
+            <input
+              type="text"
+              id="mail-test-subject"
+              name="subject"
+              class="form-input"
+              placeholder="Mailtrap Integration Test — Alumni Tracking System"
+              value="Mailtrap Integration Test — Alumni Tracking System"
+            />
+          </div>
+          <div class="form-group form-group-full">
+            <label for="mail-test-message" class="form-label">Test Message</label>
+            <textarea
+              id="mail-test-message"
+              name="message"
+              class="form-textarea"
+              style="min-height: 76px;"
+              placeholder="Enter a custom diagnostic message to verify Mailtrap inbox receipt..."
+            >This is a verification email sent from the Alumni Tracking System Admin Panel to confirm Mailtrap SMTP delivery.</textarea>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+          <span style="font-size: 12px; color: var(--ink-subtle);">
+            Sender: <span class="font-mono">${escapeHtml(mailStatus.from)}</span>
+          </span>
+          <button type="submit" class="btn-pill-primary" style="padding: 9px 20px; font-size: 13.5px;">
+            <span>📨</span>
+            <span>Send Test Email</span>
+          </button>
+        </div>
+      </form>
+
+      <div>
+        <h3 style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--ink-subtle); margin-bottom: 0.75rem;">
+          Recent Email Delivery Log
+        </h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 100px;">Time</th>
+                <th style="width: 140px;">Category</th>
+                <th>Recipient</th>
+                <th>Subject</th>
+                <th style="width: 170px;">Delivery Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${mailLogsRowsHtml}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- External AI Service (Google Gemini) Announcement Draft Assistant -->
+    <section class="content-card" id="ai-assistant">
+      <div class="card-header-bar">
+        <div>
+          <h2 class="card-heading">✨ AI Announcement Assistant (${escapeHtml(aiStatus.provider)})</h2>
+          <p style="font-size: 13px; color: var(--ink-muted); margin-top: 4px;">
+            Generate alumni announcement drafts via <span class="font-mono">Controller → AiService → AiProvider</span> (<span class="font-mono">${escapeHtml(aiStatus.model)}</span>).
+          </p>
+        </div>
+        <span class="badge-pill" style="background:#eff6ff; color:#1d4ed8; border:1px solid #dbeafe;">
+          ${aiStatus.mode === 'live-api' ? '● Gemini Live API' : '● Sandbox Fallback (Configure GEMINI_API_KEY)'}
+        </span>
+      </div>
+
+      ${aiDraft ? `
+        <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:12px; padding:1rem 1.25rem; margin-bottom:1.25rem;">
+          <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; color:#065f46; margin-bottom:6px;">
+            Generated Announcement Draft
+          </div>
+          <p style="font-size:14px; color:#111827; line-height:1.6; margin:0;">${escapeHtml(aiDraft)}</p>
+        </div>
+      ` : ''}
+
+      <form method="POST" action="/admin/ai/announcement-draft">
+        <div class="form-grid">
+          <div class="form-group" style="grid-column: span 2;">
+            <label for="ai-draft-topic" class="form-label">Announcement Topic *</label>
+            <input
+              type="text"
+              id="ai-draft-topic"
+              name="topic"
+              class="form-input"
+              placeholder="e.g. Annual Alumni Homecoming Summit & Mentorship Night"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="ai-draft-audience" class="form-label">Target Audience</label>
+            <input
+              type="text"
+              id="ai-draft-audience"
+              name="audience"
+              class="form-input"
+              value="All Alumni & Students"
+            />
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end;">
+          <button type="submit" class="btn-pill-primary" style="padding: 9px 20px; font-size: 13.5px;">
+            <span>✨</span>
+            <span>Generate AI Draft</span>
+          </button>
+        </div>
+      </form>
     </section>
   </main>
 

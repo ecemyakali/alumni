@@ -21,6 +21,9 @@ const jobPostingModel = require('../models/jobPostingModel');
 const announcementModel = require('../models/announcementModel');
 const applicationModel = require('../models/applicationModel');
 const adminView = require('../views/adminView');
+const mailService = require('../services/mailService');
+const aiService = require('../services/aiService');
+const authUtils = require('../utils/authUtils');
 
 const adminController = {
   /**
@@ -73,7 +76,11 @@ const adminController = {
       role: roleFilter,
       status: statusFilter,
       successMessage,
-      errorMessage
+      errorMessage,
+      mailStatus: mailService.getStatus(),
+      mailLogs: mailService.getRecentLogs(6),
+      aiStatus: aiService.getStatus(),
+      aiDraft: (req.query && req.query.aiDraft) || ''
     }));
   },
 
@@ -323,6 +330,100 @@ const adminController = {
       success: true,
       message: `User #${targetUserId} status updated to "${newStatus}" successfully.`,
       data: safeUser
+    });
+  },
+
+  /**
+   * POST /admin/mail/test
+   * Sends a Mailtrap diagnostic test email from the Admin Panel
+   * Pattern: Controller -> Service (mailService) -> Provider (mailtrapProvider)
+   */
+  async handleSendTestEmail(req, res) {
+    const raw = req.body || {};
+    const to = typeof raw.to === 'string' ? raw.to.trim() : '';
+    const subject = typeof raw.subject === 'string' ? raw.subject.trim() : '';
+    const message = typeof raw.message === 'string' ? raw.message.trim() : '';
+
+    if (!to || !authUtils.validateEmail(to)) {
+      return res.redirect(302, `/admin?error=${encodeURIComponent('Please provide a valid recipient email address for the test email.')}#mail-test`);
+    }
+
+    try {
+      const result = await mailService.sendTestEmail({
+        to,
+        subject,
+        message,
+        triggeredBy: req.user
+      });
+
+      const modeLabel = result.mode === 'smtp' ? 'Mailtrap SMTP' : 'Mailtrap Sandbox Mode';
+      const successMsg = `Test email sent to ${to} via ${modeLabel} (ID: ${result.messageId}).`;
+      return res.redirect(302, `/admin?success=${encodeURIComponent(successMsg)}#mail-test`);
+    } catch (err) {
+      return res.redirect(302, `/admin?error=${encodeURIComponent(`Failed to send test email: ${err.message}`)}#mail-test`);
+    }
+  },
+
+  /**
+   * POST /api/admin/mail/test
+   * RESTful API endpoint to send and verify a Mailtrap test email
+   */
+  async apiSendTestEmail(req, res) {
+    const raw = req.body || {};
+    const to = typeof raw.to === 'string' ? raw.to.trim() : '';
+    const subject = typeof raw.subject === 'string' ? raw.subject.trim() : '';
+    const message = typeof raw.message === 'string' ? raw.message.trim() : '';
+
+    if (!to || !authUtils.validateEmail(to)) {
+      return res.status(400).json({
+        success: false,
+        error: 'A valid recipient email address ("to") is required.'
+      });
+    }
+
+    try {
+      const result = await mailService.sendTestEmail({
+        to,
+        subject,
+        message,
+        triggeredBy: req.user
+      });
+
+      return res.status(200).json({
+        success: true,
+        message: `Test email dispatched to ${to}.`,
+        data: result
+      });
+    } catch (err) {
+      return res.status(502).json({
+        success: false,
+        error: `Mailtrap delivery failed: ${err.message}`
+      });
+    }
+  },
+
+  /**
+   * GET /api/admin/mail/status
+   * Returns Mailtrap provider configuration summary and recent delivery logs
+   */
+  async apiGetMailStatus(req, res) {
+    const config = mailService.getStatus();
+    const logs = mailService.getRecentLogs(10).map(l => ({
+      success: l.success,
+      provider: l.provider,
+      mode: l.mode,
+      category: l.category,
+      to: l.to,
+      subject: l.subject,
+      messageId: l.messageId || null,
+      error: l.error || null,
+      timestamp: l.timestamp
+    }));
+
+    return res.status(200).json({
+      success: true,
+      config,
+      logs
     });
   }
 };

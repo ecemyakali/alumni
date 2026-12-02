@@ -6,6 +6,9 @@
  * and mounts the modular routing system.
  */
 
+const dotenv = require('dotenv');
+dotenv.config({ quiet: true });
+
 const express = require('express');
 const swaggerUi = require('swagger-ui-express');
 const swaggerDocument = require('./config/swagger');
