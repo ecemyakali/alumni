@@ -10,6 +10,8 @@
  * 5. REST API endpoints (/api/ai/bio, /api/ai/career-advice, /api/ai/status) enforce auth/RBAC
  */
 
+process.env.NODE_ENV = 'test';
+
 const test = require('node:test');
 const assert = require('node:assert');
 const app = require('../src/app');

@@ -9,6 +9,8 @@
  * 4. Automatic Forgot Password & Reset Password email flow (Web & API) with 6-digit code & reset link
  */
 
+process.env.NODE_ENV = 'test';
+
 const test = require('node:test');
 const assert = require('node:assert');
 const app = require('../src/app');
