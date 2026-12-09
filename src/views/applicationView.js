@@ -127,6 +127,8 @@ const applicationView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
   <title>Job Applications - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
@@ -435,6 +437,8 @@ const applicationView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
   <title>Application #${application.id} - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
@@ -603,6 +607,8 @@ const applicationView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
   <title>Edit Application #${application.id} - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
@@ -687,6 +693,8 @@ const applicationView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
   <title>Error ${statusCode} - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}

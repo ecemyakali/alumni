@@ -9,6 +9,7 @@
 const dotenv = require('dotenv');
 dotenv.config({ quiet: true });
 
+const path = require('path');
 const express = require('express');
 const swaggerUi = require('swagger-ui-express');
 const swaggerDocument = require('./config/swagger');
@@ -41,16 +42,21 @@ app.use((req, res, next) => {
 // 1. Terminal Request Logger (logs method, route, res type, duration, time)
 app.use(logger);
 
-// 2. Body Parsing (JSON and URL-encoded)
+// 2. Static public assets (favicon.svg, etc.) — served publicly without authentication
+app.use(express.static(path.join(__dirname, '..', 'public'), { maxAge: '1d' }));
+app.get('/favicon.ico', (req, res) => res.redirect(301, '/favicon.svg'));
+
+// 3. Body Parsing (JSON and URL-encoded)
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// 3. Session & User Context Decorator
+// 4. Session & User Context Decorator
 app.use(attachUser);
 
 // Swagger UI API Documentation: GET /api/swagger and /api/docs
 const swaggerOptions = {
-  customSiteTitle: 'Alumni Tracking System API Docs'
+  customSiteTitle: 'Alumunity API Docs',
+  customfavIcon: '/favicon.svg'
 };
 
 app.use('/api/swagger', swaggerUi.serve, swaggerUi.setup(swaggerDocument, swaggerOptions));

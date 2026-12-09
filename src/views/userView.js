@@ -47,6 +47,8 @@ const userView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
   <title>Alumni Users Directory - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
@@ -154,6 +156,8 @@ const userView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
   <title>User Profile - ${this.escapeHtml(user.name)}</title>
   <style>
     ${sharedLayout.getCommonStyles()}
@@ -241,6 +245,8 @@ const userView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
   <title>Edit User #${user.id} - ${this.escapeHtml(user.name)}</title>
   <style>
     ${sharedLayout.getCommonStyles()}

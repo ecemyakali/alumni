@@ -80,6 +80,8 @@ const jobPostingView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
   <title>Career Opportunities - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
@@ -410,6 +412,8 @@ const jobPostingView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
   <title>${this.escapeHtml(job.title)} at ${this.escapeHtml(job.company)} - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
@@ -580,6 +584,8 @@ const jobPostingView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
   <title>Edit ${this.escapeHtml(job.title)} - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
@@ -675,6 +681,8 @@ const jobPostingView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
   <title>Error ${statusCode} - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}

@@ -55,6 +55,8 @@ const announcementView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
   <title>Alumni Announcements Board - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
@@ -172,6 +174,8 @@ const announcementView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
   <title>${this.escapeHtml(announcement.title)} - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
@@ -232,6 +236,8 @@ ${this.escapeHtml(announcement.content)}
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
   <title>Edit Announcement #${announcement.id} - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
