@@ -1,13 +1,25 @@
-# 🎓 Alumni Tracking System
+# 🎓 Alumunity — Alumni Tracking System
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Render.com-0d9488?style=flat&logo=render&logoColor=white)](https://alumunity-nj2s.onrender.com)
 [![Architecture](https://img.shields.io/badge/Architecture-MVC_Pattern-blueviolet?style=flat)](#-architecture-model-view-controller-mvc-pattern)
 [![Data Design](https://img.shields.io/badge/Documentation-DDD_Specification-orange?style=flat)](./ddd.md)
 [![Brand Identity](https://img.shields.io/badge/Brand-Guidelines_&_Identity-5e6ad2?style=flat)](./brand.md)
 [![Design System](https://img.shields.io/badge/Design_System-Mintlify_&_Linear_Hybrid-10b981?style=flat)](./DESIGN.md)
-[![Swagger](https://img.shields.io/badge/OpenAPI-3.0_Swagger-85EA2D?style=flat&logo=swagger&logoColor=black)](http://localhost:5000/api/swagger)
-[![Tests](https://img.shields.io/badge/Tests-274_Passing-brightgreen?style=flat)](./test/)
+[![Swagger](https://img.shields.io/badge/OpenAPI-3.0_Swagger-85EA2D?style=flat&logo=swagger&logoColor=black)](https://alumunity-nj2s.onrender.com/api/swagger)
+[![Tests](https://img.shields.io/badge/Tests-292_Passing-brightgreen?style=flat)](./test/)
 
 A modern, scalable, and secure **Alumni Tracking & Networking System** designed to bridge the gap between academic institutions and their graduates. This platform enables alumni to maintain up-to-date career profiles, fosters professional networking, and provides institutions with valuable insights into alumni outcomes and career trends.
+
+---
+
+## 🚀 Live Deployment
+
+* **Live URL:** [https://alumunity-nj2s.onrender.com](https://alumunity-nj2s.onrender.com)
+* **Interactive Swagger API Docs:** [https://alumunity-nj2s.onrender.com/api/swagger](https://alumunity-nj2s.onrender.com/api/swagger)
+* **System Health Check:** [https://alumunity-nj2s.onrender.com/api/health](https://alumunity-nj2s.onrender.com/api/health)
+
+> [!NOTE]
+> This application is hosted on **Render.com** (Free Tier). If the service has been idle, the initial request may take **~30–50 seconds** to wake up before responding.
 
 ---
 
