@@ -101,6 +101,9 @@ function seedInMemory(users, announcements, jobPostings = []) {
   jobPostingModel.clear();
 
   for (const u of users) {
+    if (u && u.email && userModel.findByEmail(u.email)) {
+      continue;
+    }
     userModel.create(u);
   }
 

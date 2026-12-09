@@ -72,7 +72,13 @@ const whiteboardController = {
     }
 
     try {
-      const userCount = typeof userModel.count === 'function' ? userModel.count() : 0;
+      const rawUsers = typeof userModel.findAll === 'function'
+        ? userModel.findAll()
+        : (typeof userModel.getAll === 'function' ? userModel.getAll() : []);
+      const uniqueUsers = typeof userModel.deduplicateUsers === 'function'
+        ? userModel.deduplicateUsers(Array.isArray(rawUsers) ? rawUsers : [])
+        : (Array.isArray(rawUsers) ? rawUsers : []);
+      const userCount = uniqueUsers.length;
       const jobPostingCount = typeof jobPostingModel.count === 'function' ? jobPostingModel.count() : 0;
       const announcementCount = typeof announcementModel.count === 'function' ? announcementModel.count() : 0;
       const applicationCount = typeof applicationModel.count === 'function' ? applicationModel.count() : 0;
@@ -83,9 +89,6 @@ const whiteboardController = {
       const recentJobPostings = typeof jobPostingModel.getAll === 'function'
         ? jobPostingModel.getAll()
         : [];
-      const recentUsers = typeof userModel.findAll === 'function'
-        ? userModel.findAll()
-        : (typeof userModel.getAll === 'function' ? userModel.getAll() : []);
 
       const html = homeView.renderHomePage({
         currentUser: req.user,
@@ -95,7 +98,7 @@ const whiteboardController = {
         applicationCount,
         recentAnnouncements: Array.isArray(recentAnnouncements) ? recentAnnouncements : [],
         recentJobPostings: Array.isArray(recentJobPostings) ? recentJobPostings : [],
-        recentUsers: Array.isArray(recentUsers) ? recentUsers : []
+        recentUsers: uniqueUsers
       });
 
       return res.type('html').send(html);

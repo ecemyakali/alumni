@@ -22,10 +22,23 @@ if (process.env.NODE_ENV === 'production' && !process.env.DATABASE_URL) {
   console.warn('[Storage Warning]: DATABASE_URL is not set. Running with ephemeral in-memory storage; data resets on restart/deploy.');
 }
 
-// Auto-seed in-memory store if empty on initial boot
+// Idempotent helper to insert a seed user only if email/name does not already exist
+function seedUserIfMissing(userData) {
+  if (!userData || !userData.email) return;
+  const existingByEmail = userModel.findByEmail(userData.email);
+  if (existingByEmail) return;
+  const normalizedName = (userData.name || '').trim().toLowerCase();
+  const existingByName = userModel.findAll().find(
+    u => (u.name || '').trim().toLowerCase() === normalizedName
+  );
+  if (existingByName) return;
+  userModel.create(userData);
+}
+
+// Auto-seed in-memory store idempotently if empty on initial boot
 if (userModel.count() === 0) {
   const adminPassword = process.env.ADMIN_PASSWORD || 'AdminPass123!';
-  userModel.create({
+  seedUserIfMissing({
     name: 'Ece Yakali',
     email: 'ece@example.com',
     department: 'Computer Engineering',
@@ -36,7 +49,8 @@ if (userModel.count() === 0) {
     company: 'Alumni Network',
     passwordHash: authUtils.hashPassword(adminPassword)
   });
-  userFactory.buildMany(10).forEach(u => userModel.create(u));
+  userFactory.reset();
+  userFactory.buildMany(10).forEach(u => seedUserIfMissing(u));
 }
 if (announcementModel.count() === 0) {
   announcementFactory.buildMany(5).forEach(a => announcementModel.create(a));

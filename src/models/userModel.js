@@ -551,6 +551,37 @@ const userModel = {
 
     const deleted = this.delete(targetUserId);
     return { success: true, user: deleted, statusCode: 200 };
+  },
+
+  /**
+   * Deduplicates an array of user records by normalized email (or unique ID fallback).
+   * When duplicate records exist for the same email, retains the richer profile (e.g., with currentRole).
+   * @param {Array<Object>} userList
+   * @returns {Array<Object>}
+   */
+  deduplicateUsers(userList = []) {
+    if (!Array.isArray(userList)) return [];
+    const seen = new Map();
+
+    for (const user of userList) {
+      if (!user || typeof user !== 'object') continue;
+      const emailKey = typeof user.email === 'string' && user.email.trim()
+        ? `email:${user.email.trim().toLowerCase()}`
+        : `id:${user.id}`;
+
+      if (!seen.has(emailKey)) {
+        seen.set(emailKey, user);
+      } else {
+        const existing = seen.get(emailKey);
+        const existingHasRole = Boolean(existing.currentRole && existing.currentRole.trim() && existing.currentRole.trim().toLowerCase() !== 'professional');
+        const candidateHasRole = Boolean(user.currentRole && user.currentRole.trim() && user.currentRole.trim().toLowerCase() !== 'professional');
+        if (!existingHasRole && candidateHasRole) {
+          seen.set(emailKey, user);
+        }
+      }
+    }
+
+    return Array.from(seen.values());
   }
 };
 

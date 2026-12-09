@@ -24,16 +24,16 @@ const DEPARTMENTS = [
 const DEFAULT_PASSWORD_HASH = '$2b$10$cKZR3IFPX8dA3r9PgZXbDuTJAlBywJ80CW67dakcnUQanpFwq.6Du'; // AdminPass123!
 
 const SAMPLE_ALUMNI = [
-  { name: 'Ece Yakali', email: 'ece@example.com', department: 'Computer Engineering', graduationYear: 2024, role: 'admin' },
-  { name: 'Admin User', email: 'admin@example.com', department: 'System Administration', graduationYear: 2020, role: 'admin' },
-  { name: 'Can Demir', email: 'can.demir@alumni.edu', department: 'Industrial Engineering', graduationYear: 2023, role: 'alumni' },
-  { name: 'Zeynep Kaya', email: 'zeynep.kaya@alumni.edu', department: 'Electrical & Electronics Engineering', graduationYear: 2022, role: 'alumni' },
-  { name: 'Ahmet Yilmaz', email: 'ahmet.yilmaz@alumni.edu', department: 'Software Engineering', graduationYear: 2021, role: 'alumni' },
-  { name: 'Elif Ozturk', email: 'elif.ozturk@alumni.edu', department: 'Data Science & Artificial Intelligence', graduationYear: 2025, role: 'alumni' },
-  { name: 'Burak Celik', email: 'burak.celik@alumni.edu', department: 'Mechanical Engineering', graduationYear: 2020, role: 'alumni' },
-  { name: 'Selin Aydin', email: 'selin.aydin@alumni.edu', department: 'Computer Engineering', graduationYear: 2024, role: 'alumni' },
-  { name: 'Emre Arslan', email: 'emre.arslan@alumni.edu', department: 'Business Administration', graduationYear: 2019, role: 'alumni' },
-  { name: 'Busra Sahin', email: 'busra.sahin@alumni.edu', department: 'Civil Engineering', graduationYear: 2022, role: 'alumni' }
+  { name: 'Ece Yakali', email: 'ece@example.com', department: 'Computer Engineering', graduationYear: 2024, role: 'admin', currentRole: 'Lead Platform Architect', company: 'Alumni Network' },
+  { name: 'Admin User', email: 'admin@example.com', department: 'System Administration', graduationYear: 2020, role: 'admin', currentRole: 'System Administrator', company: 'Alumunity' },
+  { name: 'Can Demir', email: 'can.demir@alumni.edu', department: 'Industrial Engineering', graduationYear: 2023, role: 'alumni', currentRole: 'Operations Analyst', company: 'Global Logistics' },
+  { name: 'Zeynep Kaya', email: 'zeynep.kaya@alumni.edu', department: 'Electrical & Electronics Engineering', graduationYear: 2022, role: 'alumni', currentRole: 'Hardware Systems Engineer', company: 'Siemens' },
+  { name: 'Ahmet Yilmaz', email: 'ahmet.yilmaz@alumni.edu', department: 'Software Engineering', graduationYear: 2021, role: 'alumni', currentRole: 'Senior Software Engineer', company: 'CloudScale' },
+  { name: 'Elif Ozturk', email: 'elif.ozturk@alumni.edu', department: 'Data Science & Artificial Intelligence', graduationYear: 2025, role: 'alumni', currentRole: 'ML Researcher', company: 'AI Labs' },
+  { name: 'Burak Celik', email: 'burak.celik@alumni.edu', department: 'Mechanical Engineering', graduationYear: 2020, role: 'alumni', currentRole: 'Design Engineer', company: 'AeroTech' },
+  { name: 'Selin Aydin', email: 'selin.aydin@alumni.edu', department: 'Computer Engineering', graduationYear: 2024, role: 'alumni', currentRole: 'Product Engineer', company: 'FinTech Hub' },
+  { name: 'Emre Arslan', email: 'emre.arslan@alumni.edu', department: 'Business Administration', graduationYear: 2019, role: 'alumni', currentRole: 'Product Manager', company: 'Venture Partners' },
+  { name: 'Busra Sahin', email: 'busra.sahin@alumni.edu', department: 'Civil Engineering', graduationYear: 2022, role: 'alumni', currentRole: 'Structural Consultant', company: 'UrbanBuild' }
 ];
 
 const userFactory = {
@@ -53,6 +53,8 @@ const userFactory = {
       department: sample ? sample.department : DEPARTMENTS[id % DEPARTMENTS.length],
       graduationYear: sample ? sample.graduationYear : 2020 + (id % 6),
       role: sample ? sample.role : 'alumni',
+      currentRole: sample && sample.currentRole ? sample.currentRole : '',
+      company: sample && sample.company ? sample.company : '',
       status: 'ACTIVE',
       passwordHash: DEFAULT_PASSWORD_HASH
     };

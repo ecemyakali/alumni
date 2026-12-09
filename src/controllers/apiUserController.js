@@ -48,7 +48,10 @@ const apiUserController = {
    * @param {import('express').Response} res
    */
   getAllUsers(req, res) {
-    const users = userModel.getAll();
+    const rawUsers = userModel.getAll();
+    const users = typeof userModel.deduplicateUsers === 'function'
+      ? userModel.deduplicateUsers(rawUsers)
+      : rawUsers;
     return res.status(200).json({
       success: true,
       count: users.length,

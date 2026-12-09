@@ -77,7 +77,10 @@ const userController = {
    * Retrieves all users from userModel and renders the HTML View layer
    */
   getAllUsers(req, res) {
-    const users = userModel.getAll();
+    const rawUsers = userModel.getAll();
+    const users = typeof userModel.deduplicateUsers === 'function'
+      ? userModel.deduplicateUsers(rawUsers)
+      : rawUsers;
 
     if (isHtmlRequest(req)) {
       return res.status(200).send(userView.renderUsersList(users, { currentUser: req.user }));
