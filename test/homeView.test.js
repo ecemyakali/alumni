@@ -168,8 +168,9 @@ test('Homepage View & Routing Suite', async (t) => {
     assert.ok(!htmlAdmin.includes('id="exploreDropdownBtn"'), 'Explore dropdown button should be removed');
     assert.ok(!htmlAdmin.includes('nav-dropdown-menu'), 'Explore dropdown menu should be removed');
 
-    // Search trigger and user dropdown
-    assert.ok(htmlAdmin.includes('nav-search-trigger'), 'Search trigger missing');
+    // Navbar must not contain duplicate search bar; centered nav + user dropdown present
+    assert.ok(!htmlAdmin.includes('nav-search-trigger'), 'Duplicate navbar search trigger should be removed');
+    assert.ok(htmlAdmin.includes('class="nav-center"'), 'Centered navbar container missing');
     assert.ok(htmlAdmin.includes('nav-user-wrap'), 'User dropdown wrap missing');
     assert.ok(htmlAdmin.includes('user-menu-dropdown'), 'User menu dropdown missing');
     assert.ok(htmlAdmin.includes('My Profile'), 'My Profile link missing');
@@ -185,7 +186,8 @@ test('Homepage View & Routing Suite', async (t) => {
 
     // Unauthenticated user navbar
     const htmlGuest = homeView.renderHomePage();
-    assert.ok(htmlGuest.includes('nav-search-trigger'));
+    assert.ok(!htmlGuest.includes('nav-search-trigger'), 'Duplicate navbar search trigger should be removed for guests');
+    assert.ok(htmlGuest.includes('class="nav-center"'));
     assert.ok(htmlGuest.includes('btn-nav-login'));
     assert.ok(htmlGuest.includes('btn-nav-register'));
     assert.ok(htmlGuest.includes('Log In'));

@@ -140,18 +140,24 @@ const sharedLayout = {
     .nav-container {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 0 1.25rem;
+      padding: 0 1.5rem;
       height: 64px;
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
       gap: 1rem;
     }
     .nav-left {
+      justify-self: start;
       display: flex;
       align-items: center;
-      gap: 1.5rem;
       flex-shrink: 0;
+    }
+    .nav-center {
+      justify-self: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .brand-lockup {
       display: flex;
@@ -160,8 +166,8 @@ const sharedLayout = {
       text-decoration: none;
       color: var(--ink);
       font-weight: 700;
-      font-size: 0.98rem;
-      letter-spacing: -0.3px;
+      font-size: 1.02rem;
+      letter-spacing: -0.35px;
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -179,7 +185,7 @@ const sharedLayout = {
     .nav-menu {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       list-style: none;
       flex-wrap: nowrap;
       margin: 0;
@@ -188,17 +194,19 @@ const sharedLayout = {
     .nav-link {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 6px 14px;
-      font-size: 13px;
+      justify-content: center;
+      height: 34px;
+      padding: 0 16px;
+      font-size: 13.5px;
       font-weight: 500;
       letter-spacing: -0.01em;
+      line-height: 1;
       white-space: nowrap;
       text-decoration: none;
       color: var(--ink-muted);
       border-radius: var(--rounded-pill);
-      transition: all 0.18s ease;
-      background: rgba(255, 255, 255, 0.72);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      background: rgba(255, 255, 255, 0.78);
       border: 1px solid var(--hairline);
       cursor: pointer;
       font-family: inherit;
@@ -208,14 +216,14 @@ const sharedLayout = {
       background: #f0fdfa;
       border-color: #99f6e4;
       transform: translateY(-1px);
-      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.08);
+      box-shadow: 0 3px 10px rgba(13, 148, 136, 0.09);
     }
     .nav-link.active {
       color: #0f766e;
       background: #ecfdf5;
       border-color: #5eead4;
       font-weight: 600;
-      box-shadow: 0 1px 4px rgba(13, 148, 136, 0.12);
+      box-shadow: 0 2px 6px rgba(13, 148, 136, 0.12);
     }
 
     /* EMERALD / TEAL AUTH PILL BUTTONS */
@@ -223,46 +231,52 @@ const sharedLayout = {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 7px 16px;
-      font-size: 13px;
+      height: 36px;
+      padding: 0 18px;
+      font-size: 13.5px;
       font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1;
       white-space: nowrap;
       text-decoration: none;
       color: #0d9488;
       background: rgba(13, 148, 136, 0.06);
       border: 1px solid rgba(13, 148, 136, 0.35);
       border-radius: var(--rounded-pill);
-      transition: all 0.18s ease;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .btn-nav-login:hover,
     .btn-nav-login.active {
       color: #0f766e;
       background: rgba(13, 148, 136, 0.14);
       border-color: #0d9488;
-      transform: translateY(-1px);
-      box-shadow: 0 3px 10px rgba(13, 148, 136, 0.12);
+      transform: translateY(-1.5px);
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.14);
     }
     .btn-nav-register {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 7px 18px;
-      font-size: 13px;
+      height: 36px;
+      padding: 0 20px;
+      font-size: 13.5px;
       font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1;
       white-space: nowrap;
       text-decoration: none;
       color: #ffffff !important;
       background: linear-gradient(135deg, #0d9488 0%, #10b981 100%);
       border: 1px solid transparent;
       border-radius: var(--rounded-pill);
-      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
-      transition: all 0.18s ease;
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.28);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .btn-nav-register:hover,
     .btn-nav-register.active {
       background: linear-gradient(135deg, #0f766e 0%, #059669 100%);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.38);
+      transform: translateY(-1.5px);
+      box-shadow: 0 6px 20px rgba(13, 148, 136, 0.38);
     }
 
     /* DROPDOWN CORE FOR USER MENU */
@@ -286,54 +300,9 @@ const sharedLayout = {
       margin: 6px 4px;
     }
 
-    /* COMPACT LINEAR SEARCH TRIGGER BUTTON */
-    .nav-search-trigger {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--hairline);
-      border-radius: var(--rounded-pill);
-      padding: 6px 12px 6px 10px;
-      font-size: 13px;
-      color: var(--ink-subtle);
-      cursor: pointer;
-      transition: all 0.15s ease;
-      white-space: nowrap;
-      font-family: inherit;
-    }
-    .nav-search-trigger:hover {
-      background: #ffffff;
-      border-color: var(--hairline-strong);
-      color: var(--ink);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-      transform: translateY(-1px);
-    }
-    .nav-search-icon {
-      font-size: 13px;
-      line-height: 1;
-      color: var(--ink-tertiary);
-    }
-    .nav-search-text {
-      font-weight: 500;
-      color: var(--ink-muted);
-    }
-    .nav-search-kbd {
-      display: inline-flex;
-      align-items: center;
-      background: #ffffff;
-      border: 1px solid var(--hairline-strong);
-      border-radius: 4px;
-      padding: 1px 5px;
-      font-size: 10.5px;
-      font-family: var(--font-mono);
-      color: var(--ink-subtle);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-      line-height: 1.3;
-    }
-
     /* RIGHT ACTIONS */
     .nav-right {
+      justify-self: end;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -342,7 +311,7 @@ const sharedLayout = {
     .nav-auth-guest {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       white-space: nowrap;
     }
 
@@ -859,7 +828,10 @@ const sharedLayout = {
       .footer-container { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 768px) {
-      .nav-menu { display: none; }
+      .nav-container { display: flex; justify-content: space-between; padding: 0 1rem; }
+      .nav-center, .nav-menu { display: none; }
+      .btn-nav-login { height: 34px; padding: 0 14px; font-size: 13px; }
+      .btn-nav-register { height: 34px; padding: 0 16px; font-size: 13px; }
       .footer-container { grid-template-columns: 1fr; }
       .page-wrapper { padding: 1.5rem 1rem; }
       .page-title { font-size: 1.75rem; }
@@ -934,19 +906,17 @@ const sharedLayout = {
           <span class="brand-icon">🎓</span>
           <span class="brand-title">Alumunity</span>
         </a>
+      </div>
+
+      <nav class="nav-center" aria-label="Primary Navigation">
         <ul class="nav-menu">
           <li><a href="/users" class="nav-link ${activePage === 'users' ? 'active' : ''}" title="Alumni Directory">Directory</a></li>
           <li><a href="/announcements" class="nav-link ${activePage === 'announcements' ? 'active' : ''}" title="Announcements &amp; Community">Community</a></li>
           <li><a href="/job-postings" class="nav-link ${activePage === 'jobs' ? 'active' : ''}" title="Career Opportunities">Career</a></li>
         </ul>
-      </div>
+      </nav>
 
       <div class="nav-right">
-        <button type="button" class="nav-search-trigger" onclick="if(window.location.pathname!=='/main'){window.location.href='/main#search'}else{const el=document.getElementById('globalSearchInput');if(el){el.focus();el.select();}}" title="Search directory, jobs &amp; updates (Ctrl+K)">
-          <span class="nav-search-icon">🔍</span>
-          <span class="nav-search-text">Search...</span>
-          <kbd class="nav-search-kbd">Ctrl+K</kbd>
-        </button>
         ${userActionHtml}
       </div>
     </div>
