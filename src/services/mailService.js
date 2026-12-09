@@ -28,7 +28,8 @@ function escapeHtml(str) {
 }
 
 function getAppUrl() {
-  return (process.env.APP_URL || `http://localhost:${process.env.PORT || 5000}`).replace(/\/+$/, '');
+  const configured = process.env.APP_URL || process.env.BASE_URL || process.env.RENDER_EXTERNAL_URL;
+  return (configured || `http://localhost:${process.env.PORT || 3000}`).replace(/\/+$/, '');
 }
 
 /**

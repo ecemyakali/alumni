@@ -177,6 +177,18 @@ const sessionManager = {
   },
 
   /**
+   * Determines whether cookies should carry the Secure attribute
+   * (enabled in production or when APP_URL / RENDER_EXTERNAL_URL uses HTTPS)
+   * @returns {boolean}
+   */
+  isSecureCookieEnv() {
+    if (process.env.NODE_ENV === 'test') return false;
+    if (process.env.COOKIE_SECURE === 'false') return false;
+    const baseUrl = process.env.APP_URL || process.env.BASE_URL || process.env.RENDER_EXTERNAL_URL || '';
+    return process.env.NODE_ENV === 'production' || baseUrl.startsWith('https://');
+  },
+
+  /**
    * Writes Set-Cookie header for session token
    * @param {Object} res - Express response object
    * @param {string} token - Session token
@@ -184,9 +196,10 @@ const sessionManager = {
    */
   setSessionCookie(res, token, maxAgeSeconds = 86400) {
     if (!res || !res.setHeader) return;
+    const secureAttr = this.isSecureCookieEnv() ? '; Secure' : '';
     res.setHeader(
       'Set-Cookie',
-      `${COOKIE_NAME}=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSeconds}`
+      `${COOKIE_NAME}=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSeconds}${secureAttr}`
     );
   },
 
@@ -196,9 +209,10 @@ const sessionManager = {
    */
   clearSessionCookie(res) {
     if (!res || !res.setHeader) return;
+    const secureAttr = this.isSecureCookieEnv() ? '; Secure' : '';
     res.setHeader(
       'Set-Cookie',
-      `${COOKIE_NAME}=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; SameSite=Lax`
+      `${COOKIE_NAME}=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; SameSite=Lax${secureAttr}`
     );
   }
 };

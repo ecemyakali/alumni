@@ -55,7 +55,7 @@ const announcementView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alumni Announcements Board - Alumni Tracking System</title>
+  <title>Alumni Announcements Board - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
   </style>
@@ -172,7 +172,7 @@ const announcementView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${this.escapeHtml(announcement.title)} - Alumni Tracking System</title>
+  <title>${this.escapeHtml(announcement.title)} - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
   </style>
@@ -232,7 +232,7 @@ ${this.escapeHtml(announcement.content)}
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Edit Announcement #${announcement.id} - Alumni Tracking System</title>
+  <title>Edit Announcement #${announcement.id} - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
   </style>

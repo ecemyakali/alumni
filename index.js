@@ -1,6 +1,9 @@
 require('dotenv').config({ quiet: true });
 
+const fs = require('fs');
+const path = require('path');
 const app = require('./src/app');
+const authUtils = require('./src/utils/authUtils');
 const userModel = require('./src/models/userModel');
 const announcementModel = require('./src/models/announcementModel');
 const jobPostingModel = require('./src/models/jobPostingModel');
@@ -8,8 +11,31 @@ const userFactory = require('./factories/userFactory');
 const announcementFactory = require('./factories/announcementFactory');
 const jobPostingFactory = require('./factories/jobPostingFactory');
 
+// Ensure local logs directory exists (safe on ephemeral filesystems like Render)
+const logsDir = path.join(process.cwd(), 'logs');
+if (!fs.existsSync(logsDir)) {
+  fs.mkdirSync(logsDir, { recursive: true });
+}
+
+// Warn when running in production without an external PostgreSQL database
+if (process.env.NODE_ENV === 'production' && !process.env.DATABASE_URL) {
+  console.warn('[Storage Warning]: DATABASE_URL is not set. Running with ephemeral in-memory storage; data resets on restart/deploy.');
+}
+
 // Auto-seed in-memory store if empty on initial boot
 if (userModel.count() === 0) {
+  const adminPassword = process.env.ADMIN_PASSWORD || 'AdminPass123!';
+  userModel.create({
+    name: 'Ece Yakali',
+    email: 'ece@example.com',
+    department: 'Computer Engineering',
+    graduationYear: 2024,
+    role: 'admin',
+    status: 'ACTIVE',
+    currentRole: 'Lead Platform Architect',
+    company: 'Alumni Network',
+    passwordHash: authUtils.hashPassword(adminPassword)
+  });
   userFactory.buildMany(10).forEach(u => userModel.create(u));
 }
 if (announcementModel.count() === 0) {
@@ -19,29 +45,21 @@ if (jobPostingModel.count() === 0) {
   jobPostingFactory.buildMany(5).forEach(j => jobPostingModel.create(j));
 }
 
-const PORT = process.env.PORT || 5000;
-const ALT_PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
+const HOST = process.env.HOST || '0.0.0.0';
+const PUBLIC_URL = (process.env.APP_URL || process.env.BASE_URL || process.env.RENDER_EXTERNAL_URL || `http://localhost:${PORT}`).replace(/\/+$/, '');
 
-app.listen(PORT, () => {
-  console.log(`Server is running at http://localhost:${PORT}`);
-  console.log(`Available routes:`);
-  console.log(`  GET /                       -> "ok" (or "temporary one main page" in browser)`);
-  console.log(`  GET /hello                  -> "Hello, World!"`);
-  console.log(`  GET /hello/:name            -> "Hello, Emre!"`);
-  console.log(`  GET /sum/:number1/:number2  -> e.g. /sum/5/10 -> 15`);
-  console.log(`  GET /main                   -> "temporary one main page"`);
-  console.log(`  GET /about                  -> "temp. about page"`);
-  console.log(`  GET /alumni                 -> "ok"`);
-  console.log(`  GET /api/health             -> JSON system health status`);
-  console.log(`  GET /users                  -> Users Directory & Management Web View (HTML)`);
-  console.log(`  GET /api/users              -> List all users (in-memory JSON)`);
-  console.log(`  GET /announcements          -> Announcements Board Web View (HTML)`);
-  console.log(`  GET /api/announcements      -> List all announcements (in-memory JSON)`);
-  console.log(`  GET /api/swagger            -> Interactive Swagger UI Documentation`);
-  console.log(`  GET /api/swagger.json       -> OpenAPI 3.0 JSON Specification`);
+app.listen(PORT, HOST, () => {
+  console.log(`Server is running in ${process.env.NODE_ENV || 'development'} mode on http://${HOST}:${PORT}`);
+  console.log(`Public URL: ${PUBLIC_URL}`);
+  console.log(`Health Check: ${PUBLIC_URL}/api/health`);
+  console.log(`Swagger Docs: ${PUBLIC_URL}/api/swagger`);
 });
 
-// Support both 5000 and 3000 ports simultaneously
-app.listen(ALT_PORT, () => {
-  console.log(`Server also listening at http://localhost:${ALT_PORT}`);
-});
+// Optional secondary port only in local development when explicitly requested
+const ALT_PORT = Number(process.env.ALT_PORT);
+if (process.env.NODE_ENV !== 'production' && ALT_PORT && ALT_PORT !== PORT) {
+  app.listen(ALT_PORT, HOST, () => {
+    console.log(`Server also listening on http://${HOST}:${ALT_PORT}`);
+  });
+}

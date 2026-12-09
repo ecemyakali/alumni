@@ -127,7 +127,7 @@ const applicationView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Job Applications - Alumni Tracking System</title>
+  <title>Job Applications - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
 
@@ -435,7 +435,7 @@ const applicationView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Application #${application.id} - Alumni Tracking System</title>
+  <title>Application #${application.id} - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
 
@@ -603,7 +603,7 @@ const applicationView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Edit Application #${application.id} - Alumni Tracking System</title>
+  <title>Edit Application #${application.id} - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
   </style>
@@ -687,7 +687,7 @@ const applicationView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Error ${statusCode} - Alumni Tracking System</title>
+  <title>Error ${statusCode} - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
   </style>

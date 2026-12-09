@@ -56,7 +56,7 @@ const authView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Create Your Account | Alumni Tracking System</title>
+  <title>Create Your Account | Alumunity</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -504,7 +504,7 @@ const authView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome to the Network! | Alumni Tracking System</title>
+  <title>Welcome to the Network! | Alumunity</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -677,7 +677,7 @@ const authView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sign In | Alumni Tracking System</title>
+  <title>Sign In | Alumunity</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -921,7 +921,7 @@ const authView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Forgot Password | Alumni Tracking System</title>
+  <title>Forgot Password | Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
 
@@ -1052,7 +1052,7 @@ const authView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reset Password | Alumni Tracking System</title>
+  <title>Reset Password | Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
 

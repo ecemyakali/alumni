@@ -24,7 +24,7 @@ test('Homepage View & Routing Suite', async (t) => {
     const html = homeView.renderHomePage();
     assert.strictEqual(typeof html, 'string');
     assert.ok(html.includes('<!DOCTYPE html>'));
-    assert.ok(html.includes('Alumni Tracking System'));
+    assert.ok(html.includes('Alumunity'));
     assert.ok(html.includes('Alumni Directory'));
     assert.ok(html.includes('Career Opportunities'));
     assert.ok(html.includes('Announcements Board'));
@@ -69,13 +69,13 @@ test('Homepage View & Routing Suite', async (t) => {
       assert.strictEqual(resMain.status, 200);
       assert.strictEqual(resMain.headers.get('content-type').includes('text/html'), true);
       const textMain = await resMain.text();
-      assert.ok(textMain.includes('Alumni Tracking System'));
+      assert.ok(textMain.includes('Alumunity'));
 
       // Test GET /home
       const resHome = await fetch(`http://127.0.0.1:${port}/home`);
       assert.strictEqual(resHome.status, 200);
       const textHome = await resHome.text();
-      assert.ok(textHome.includes('Alumni Tracking System'));
+      assert.ok(textHome.includes('Alumunity'));
 
       // Test GET /main?raw=true
       const resRaw = await fetch(`http://127.0.0.1:${port}/main?raw=true`);
@@ -89,7 +89,7 @@ test('Homepage View & Routing Suite', async (t) => {
       });
       assert.strictEqual(resRootHtml.status, 200);
       const textRoot = await resRootHtml.text();
-      assert.ok(textRoot.includes('Alumni Tracking System'));
+      assert.ok(textRoot.includes('Alumunity'));
 
       // Test GET / without HTML accept (returns 'ok')
       const resRootPlain = await fetch(`http://127.0.0.1:${port}/`);
@@ -114,7 +114,8 @@ test('Homepage View & Routing Suite', async (t) => {
     assert.ok(html.includes('Where Graduates'), 'Section 1 Headline missing');
     assert.ok(html.includes('Reconnect, Mentor, and Grow'), 'Section 1 Gradient text missing');
     assert.ok(html.includes('globalSearchInput'), 'Central search bar missing');
-    assert.ok(html.includes('⌘K'), '⌘K shortcut badge missing');
+    assert.ok(html.includes('Ctrl+K'), 'Ctrl+K shortcut badge missing');
+    assert.ok(!html.includes('⌘K'), 'Legacy ⌘K badge should be replaced with Ctrl+K');
 
     // Section 2: Bento Quick-Access Grid
     assert.ok(html.includes('EXPLORE THE PLATFORM'), 'Section 2 Eyebrow missing');
@@ -185,6 +186,8 @@ test('Homepage View & Routing Suite', async (t) => {
     // Unauthenticated user navbar
     const htmlGuest = homeView.renderHomePage();
     assert.ok(htmlGuest.includes('nav-search-trigger'));
+    assert.ok(htmlGuest.includes('btn-nav-login'));
+    assert.ok(htmlGuest.includes('btn-nav-register'));
     assert.ok(htmlGuest.includes('Log In'));
     assert.ok(htmlGuest.includes('Register'));
     assert.ok(!htmlGuest.includes('id="userMenuBtn"'));

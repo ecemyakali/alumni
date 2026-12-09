@@ -35,7 +35,7 @@ const serverErrorView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${statusCode} - Internal Server Error | Alumni Tracking System</title>
+  <title>${statusCode} - Internal Server Error | Alumunity</title>
   <style>
     :root {
       --canvas: #ffffff;

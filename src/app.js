@@ -17,7 +17,27 @@ const { logger, notFoundGuardian, errorGuardian, attachUser } = require('./middl
 
 const app = express();
 
+// Trust first reverse proxy hop (required on Render.com for accurate req.ip, req.protocol, and Secure cookies)
+app.set('trust proxy', 1);
+
 // Global Middlewares
+// 0. Lightweight CORS Support (configurable via CORS_ORIGIN / APP_URL)
+app.use((req, res, next) => {
+  const allowedOrigin = process.env.CORS_ORIGIN || process.env.APP_URL || process.env.BASE_URL || process.env.RENDER_EXTERNAL_URL || '';
+  const requestOrigin = req.headers.origin;
+  if (requestOrigin && (allowedOrigin === '*' || (allowedOrigin && requestOrigin === allowedOrigin.replace(/\/+$/, '')))) {
+    res.setHeader('Access-Control-Allow-Origin', allowedOrigin === '*' ? '*' : requestOrigin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  }
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(204);
+  }
+  return next();
+});
+
 // 1. Terminal Request Logger (logs method, route, res type, duration, time)
 app.use(logger);
 

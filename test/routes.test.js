@@ -44,7 +44,7 @@ test('Whiteboard Routes Test Suite', async (t) => {
     const res = await fetch(`${baseUrl}/main`);
     assert.strictEqual(res.status, 200);
     const body = await res.text();
-    assert.ok(body.includes('Alumni Tracking System') || body === 'temporary one main page');
+    assert.ok(body.includes('Alumunity') || body === 'temporary one main page');
   });
 
   await t.test('5b. GET / with browser Accept header responds with homepage HTML', async () => {
@@ -53,7 +53,7 @@ test('Whiteboard Routes Test Suite', async (t) => {
     });
     assert.strictEqual(res.status, 200);
     const body = await res.text();
-    assert.ok(body.includes('Alumni Tracking System') || body === 'temporary one main page');
+    assert.ok(body.includes('Alumunity') || body === 'temporary one main page');
   });
 
   await t.test('6. GET /about responds with "temp. about page"', async () => {

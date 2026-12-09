@@ -179,7 +179,7 @@ const sharedLayout = {
     .nav-menu {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 8px;
       list-style: none;
       flex-wrap: nowrap;
       margin: 0;
@@ -189,27 +189,80 @@ const sharedLayout = {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 7px 13px;
-      font-size: 13.5px;
+      padding: 6px 14px;
+      font-size: 13px;
       font-weight: 500;
+      letter-spacing: -0.01em;
       white-space: nowrap;
       text-decoration: none;
       color: var(--ink-muted);
       border-radius: var(--rounded-pill);
-      transition: all 0.15s ease;
-      background: transparent;
-      border: none;
+      transition: all 0.18s ease;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--hairline);
       cursor: pointer;
       font-family: inherit;
     }
     .nav-link:hover {
-      color: var(--ink);
-      background: var(--surface-subtle);
+      color: #0d9488;
+      background: #f0fdfa;
+      border-color: #99f6e4;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.08);
     }
     .nav-link.active {
-      color: var(--brand-mint);
-      background: var(--brand-mint-subtle);
+      color: #0f766e;
+      background: #ecfdf5;
+      border-color: #5eead4;
       font-weight: 600;
+      box-shadow: 0 1px 4px rgba(13, 148, 136, 0.12);
+    }
+
+    /* EMERALD / TEAL AUTH PILL BUTTONS */
+    .btn-nav-login {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      text-decoration: none;
+      color: #0d9488;
+      background: rgba(13, 148, 136, 0.06);
+      border: 1px solid rgba(13, 148, 136, 0.35);
+      border-radius: var(--rounded-pill);
+      transition: all 0.18s ease;
+    }
+    .btn-nav-login:hover,
+    .btn-nav-login.active {
+      color: #0f766e;
+      background: rgba(13, 148, 136, 0.14);
+      border-color: #0d9488;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(13, 148, 136, 0.12);
+    }
+    .btn-nav-register {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      text-decoration: none;
+      color: #ffffff !important;
+      background: linear-gradient(135deg, #0d9488 0%, #10b981 100%);
+      border: 1px solid transparent;
+      border-radius: var(--rounded-pill);
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
+      transition: all 0.18s ease;
+    }
+    .btn-nav-register:hover,
+    .btn-nav-register.active {
+      background: linear-gradient(135deg, #0f766e 0%, #059669 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.38);
     }
 
     /* DROPDOWN CORE FOR USER MENU */
@@ -816,7 +869,7 @@ const sharedLayout = {
 
   /**
    * Renders the top sticky frosted-glass navigation header
-   * Single-row h-16 layout with standalone Directory, Community, Career links, compact Search (⌘K), and right-hand User/Auth dropdown
+   * Single-row h-16 layout with standalone pill Directory, Community, Career links, compact Search (Ctrl+K), and emerald/teal auth controls
    * @param {string} [activePage='home']
    * @param {Object|null} [currentUser=null] - Currently authenticated user
    */
@@ -868,8 +921,8 @@ const sharedLayout = {
     } else {
       userActionHtml = `
         <div class="nav-auth-guest">
-          <a href="/login" class="nav-link ${activePage === 'login' ? 'active' : ''}" style="font-weight: 600;">Log In</a>
-          <a href="/register" class="btn-pill-primary ${activePage === 'register' ? 'active' : ''}" style="padding: 7px 16px; font-size: 13px;">Register</a>
+          <a href="/login" class="btn-nav-login ${activePage === 'login' ? 'active' : ''}">Log In</a>
+          <a href="/register" class="btn-nav-register ${activePage === 'register' ? 'active' : ''}">Register</a>
         </div>`;
     }
 
@@ -879,7 +932,7 @@ const sharedLayout = {
       <div class="nav-left">
         <a href="/main" class="brand-lockup">
           <span class="brand-icon">🎓</span>
-          <span class="brand-title">Alumni Tracking System</span>
+          <span class="brand-title">Alumunity</span>
         </a>
         <ul class="nav-menu">
           <li><a href="/users" class="nav-link ${activePage === 'users' ? 'active' : ''}" title="Alumni Directory">Directory</a></li>
@@ -889,10 +942,10 @@ const sharedLayout = {
       </div>
 
       <div class="nav-right">
-        <button type="button" class="nav-search-trigger" onclick="if(window.location.pathname!=='/main'){window.location.href='/main#search'}else{document.getElementById('globalSearchInput')?.focus()}" title="Search directory, jobs &amp; updates (⌘K)">
+        <button type="button" class="nav-search-trigger" onclick="if(window.location.pathname!=='/main'){window.location.href='/main#search'}else{const el=document.getElementById('globalSearchInput');if(el){el.focus();el.select();}}" title="Search directory, jobs &amp; updates (Ctrl+K)">
           <span class="nav-search-icon">🔍</span>
           <span class="nav-search-text">Search...</span>
-          <kbd class="nav-search-kbd">⌘K</kbd>
+          <kbd class="nav-search-kbd">Ctrl+K</kbd>
         </button>
         ${userActionHtml}
       </div>
@@ -909,7 +962,7 @@ const sharedLayout = {
   <footer class="site-footer">
     <div class="footer-container">
       <div>
-        <div class="footer-brand">🎓 Alumni Tracking System</div>
+        <div class="footer-brand">🎓 Alumunity</div>
         <p class="footer-desc">
           A modern, scalable network engineered to bridge academic excellence with lifetime career achievement.
         </p>
@@ -953,7 +1006,7 @@ const sharedLayout = {
     </div>
 
     <div class="footer-bottom">
-      <div>© 2026 Alumni Tracking System. All rights reserved.</div>
+      <div>© 2026 Alumunity. All rights reserved.</div>
       <div style="display:flex; gap:8px;">
         <span class="tech-pill">Node.js</span>
         <span class="tech-pill">Express</span>

@@ -121,7 +121,7 @@ const homeView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alumni Tracking System — Modern Alumni &amp; Career Network</title>
+  <title>Alumunity — Modern Alumni &amp; Career Network</title>
   <style>
     ${sharedLayout.getCommonStyles()}
 
@@ -711,7 +711,7 @@ const homeView = {
             autocomplete="off"
             aria-label="Search alumni network"
           />
-          <kbd class="search-badge font-mono">⌘K</kbd>
+          <kbd class="search-badge font-mono">Ctrl+K</kbd>
         </div>
       </div>
 

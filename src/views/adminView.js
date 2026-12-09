@@ -43,7 +43,7 @@ const adminView = {
       provider: 'mailtrap',
       host: 'sandbox.smtp.mailtrap.io',
       port: 2525,
-      from: '"Alumni Tracking System" <no-reply@alumni-tracking.edu>',
+      from: '"Alumunity" <no-reply@alumni-tracking.edu>',
       isConfigured: false,
       mode: 'sandbox-simulated'
     };
@@ -188,7 +188,7 @@ const adminView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Control Center | Alumni Tracking System</title>
+  <title>Admin Control Center | Alumunity</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -414,8 +414,8 @@ const adminView = {
               id="mail-test-subject"
               name="subject"
               class="form-input"
-              placeholder="Mailtrap Integration Test — Alumni Tracking System"
-              value="Mailtrap Integration Test — Alumni Tracking System"
+              placeholder="Mailtrap Integration Test — Alumunity"
+              value="Mailtrap Integration Test — Alumunity"
             />
           </div>
           <div class="form-group form-group-full">
@@ -426,7 +426,7 @@ const adminView = {
               class="form-textarea"
               style="min-height: 76px;"
               placeholder="Enter a custom diagnostic message to verify Mailtrap inbox receipt..."
-            >This is a verification email sent from the Alumni Tracking System Admin Panel to confirm Mailtrap SMTP delivery.</textarea>
+            >This is a verification email sent from the Alumunity Admin Panel to confirm Mailtrap SMTP delivery.</textarea>
           </div>
         </div>
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">

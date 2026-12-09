@@ -10,13 +10,15 @@ const swaggerDocument = {
   },
   servers: [
     {
-      url: 'http://localhost:5000',
-      description: 'Default Server (Port 5000)'
+      url: '/',
+      description: 'Current Deployment Server (Auto-Detected)'
     },
-    {
-      url: 'http://localhost:3000',
-      description: 'Alternate Server (Port 3000)'
-    }
+    ...(process.env.APP_URL || process.env.BASE_URL || process.env.RENDER_EXTERNAL_URL
+      ? [{
+          url: (process.env.APP_URL || process.env.BASE_URL || process.env.RENDER_EXTERNAL_URL).replace(/\/+$/, ''),
+          description: 'Configured Public Server (APP_URL)'
+        }]
+      : [])
   ],
   tags: [
     {

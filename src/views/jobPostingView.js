@@ -80,7 +80,7 @@ const jobPostingView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Career Opportunities - Alumni Tracking System</title>
+  <title>Career Opportunities - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
 
@@ -410,7 +410,7 @@ const jobPostingView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${this.escapeHtml(job.title)} at ${this.escapeHtml(job.company)} - Alumni Tracking System</title>
+  <title>${this.escapeHtml(job.title)} at ${this.escapeHtml(job.company)} - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
 
@@ -580,7 +580,7 @@ const jobPostingView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Edit ${this.escapeHtml(job.title)} - Alumni Tracking System</title>
+  <title>Edit ${this.escapeHtml(job.title)} - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
   </style>
@@ -675,7 +675,7 @@ const jobPostingView = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Error ${statusCode} - Alumni Tracking System</title>
+  <title>Error ${statusCode} - Alumunity</title>
   <style>
     ${sharedLayout.getCommonStyles()}
   </style>

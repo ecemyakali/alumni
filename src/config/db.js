@@ -31,8 +31,13 @@ poolConfig.connectionTimeoutMillis = Number(process.env.DB_POOL_CONNECTION_TIMEO
 // Allow Node process to exit gracefully if only idle clients remain
 poolConfig.allowExitOnIdle = true;
 
-// SSL configuration
-if (process.env.DB_SSL === 'true' || process.env.DB_SSL === 'require') {
+// SSL configuration (auto-enabled for cloud PostgreSQL such as Render when DATABASE_URL is set in production)
+const shouldUseSsl =
+  process.env.DB_SSL === 'true' ||
+  process.env.DB_SSL === 'require' ||
+  (process.env.NODE_ENV === 'production' && Boolean(connectionString) && process.env.DB_SSL !== 'false');
+
+if (shouldUseSsl) {
   poolConfig.ssl = { rejectUnauthorized: false };
 }
 
